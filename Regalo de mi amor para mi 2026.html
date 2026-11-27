@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuatro años de nosotros ♡</title>
+
+<style>
+:root {
+  --cream: #f7f2e9;
+  --wine: #582d32;
+  --gold: #aa8055;
+  --text: #38251f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Georgia, serif;
+}
+
+.hero {
+  padding: 65px 20px 50px;
+  text-align: center;
+  background: linear-gradient(145deg, #f8f3e9, #eee2d4);
+}
+
+.eyebrow {
+  font: 11px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #9a755e;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 68px);
+  font-weight: normal;
+  line-height: 1.05;
+  color: var(--wine);
+  margin: 25px 0 15px;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #80675a;
+}
+
+.rule {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  background: var(--wine);
+}
+
+nav button {
+  padding: 9px 13px;
+  border: 1px solid #a98178;
+  border-radius: 25px;
+  background: transparent;
+  color: #f8eee4;
+  cursor: pointer;
+}
+
+nav button.active {
+  background: #f5e9dc;
+  color: var(--wine);
+}
+
+.page {
+  display: none;
+  max-width: 760px;
+  min-height: 350px;
+  margin: auto;
+  padding: 40px 22px 50px;
+}
+
+.page.active {
+  display: block;
+}
+
+h2 {
+  font-size: 34px;
+  font-weight: normal;
+  color: #682f38;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: normal;
+  color: #682f38;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #5d4a40;
+}
+
+.intro {
+  font-style: italic;
+  color: #8b6c5a;
+  margin-bottom: 25px;
+}
+
+details {
+  border-top: 1px solid #dfd0bf;
+  padding: 19px 0;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  color: #682f38;
+  font-size: 20px;
+}
+
+summary::after {
+  content: "＋";
+  float: right;
+  color: var(--gold);
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+.quote {
+  font-size: 23px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #713943;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.memory {
+  background: #efe5d9;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.memory b {
+  color: #713943;
+  font-weight: normal;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.photo {
+  aspect-ratio: 4 / 5;
+  border: 1px dashed #b89a7d;
+  background: #eee4d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #987b68;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload {
+  display: inline-block;
+  background: #682f38;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 15px;
+  font: 12px Arial, sans-serif;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 1px solid #d8c6b4;
+  border-radius: 9px;
+  padding: 12px;
+  background: #fcf9f4;
+  font: 15px Georgia, serif;
+}
+
+footer {
+  text-align: center;
+  background: var(--wine);
+  color: #f4e7dc;
+  padding: 28px 12px;
+  font-style: italic;
+}
+
+@media (min-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="eyebrow">26 de noviembre · 2022 — 2026</div>
+  <h1>Cuatro años<br>de nosotros</h1>
+  <div class="rule"></div>
+  <div class="subtitle">Una historia que sigue siendo mi favorita.</div>
+  <div style="margin-top:35px;font-size:30px;color:#a77b57">♡</div>
+  <div class="eyebrow">Mariana & Nicolás</div>
+</header>
+
+<nav>
+  <button class="active" data-page="home">Inicio</button>
+  <button data-page="story">Nuestra historia</button>
+  <button data-page="letters">Cartas</button>
+  <button data-page="gallery">Galería</button>
+  <button data-page="little">Pequeñas cosas</button>
+  <button data-page="future">Lo que viene</button>
+</nav>
+
+<section class="page active" id="home">
+  <div class="eyebrow">Para ti, con todo mi amor</div>
+  <div class="quote">
+    “Hay personas que llegan a tu vida y, sin darse cuenta,
+    se convierten en tu lugar favorito.”
+  </div>
+  <div class="rule"></div>
+  <p style="text-align:center">
+    Nicolás, este pequeño rincón guarda un pedacito de todo
+    lo que hemos vivido. Cuatro años de recuerdos, aprendizajes,
+    momentos inolvidables y un amor que ha crecido con nosotros.
+  </p>
+  <p style="text-align:center;font-style:italic">
+    Bienvenido a nuestra historia.
+  </p>
+</section>
+
+<section class="page" id="story">
+  <h2>Nuestra historia</h2>
+  <p class="intro">
+    No fue una sola fecha ni un solo momento. Fueron muchísimas
+    pequeñas historias las que nos trajeron hasta aquí.
+  </p>
+
+  <details open>
+    <summary>01 · El comienzo — noviembre de 2022</summary>
+    <p>
+      Todo comenzó en un Modelo ONU. Entre pasillos, comités,
+      conversaciones y miradas, apareció alguien que poco a poco
+      empezó a llamar mi atención. Fueron tres días que terminaron
+      significando muchísimo más de lo que cualquiera de los dos imaginaba.
+    </p>
+    <p>
+      En esos primeros encuentros hubo nervios, bromas, momentos
+      compartidos y una conexión que fue creciendo sin que tuviéramos
+      que planearla.
+    </p>
+    <p><i>Y así empezó todo: sin saber todavía hasta dónde íbamos a llegar.</i></p>
+  </details>
+
+  <details>
+    <summary>02 · Volver a encontrarnos — 26 de noviembre de 2023</summary>
+    <p>
+      Después de una etapa complicada, de momentos que pusieron
+      a prueba lo que sentíamos y de tener que aprender de nuestros
+      errores, volvimos a acercarnos.
+    </p>
+    <p>
+      Ese día nos reencontramos, volvimos a compartir desde el cariño
+      y empezamos a construir una nueva forma de estar juntos.
+      Aún no teníamos un título para lo nuestro, pero había sentimientos
+      que ya no se podían esconder.
+    </p>
+    <p>
+      Y a las dos de la mañana llegó un momento que guardo con muchísimo
+      cariño: nuestro primer “te amo”.
+    </p>
+  </details>
+
+  <details>
+    <summary>03 · Elegirnos — febrero y julio de 2024</summary>
+    <p>
+      El 5 de febrero de 2024, en el cumpleaños de tu mamá y rodeados
+      de tu familia, lo nuestro se convirtió oficialmente en una relación.
+    </p>
+    <p>
+      Meses después llegó otro momento especial: presentarnos como
+      pareja ante mi familia, durante la final de la Copa América.
+      Hubo contratiempos y el tiempo se nos quedó corto, pero lo
+      importante era que estábamos dando ese paso juntos.
+    </p>
+  </details>
+
+  <details>
+    <summary>04 · Nuestro primer lugar especial</summary>
+    <p>
+      Nuestras primeras citas tuvieron algo muy nuestro: la recepción
+      de mi edificio, las miradas, las conversaciones y esos besos
+      que hacían que cualquier encuentro sencillo se volviera especial.
+    </p>
+    <p>
+      Después llegó aquella tarde en el salón del segundo piso.
+      Te conté algo que me costaba muchísimo decir, algo que me daba
+      miedo que cambiara lo que estábamos construyendo.
+    </p>
+    <p>
+      Pero me escuchaste con ternura. Me abrazaste y me diste un beso
+      en la frente. Para mí significó que podía confiar en ti.
+    </p>
+  </details>
+
+  <details>
+    <summary>05 · Un equipo también en los Modelos ONU</summary>
+    <p>
+      Compartir los Modelos ONU contigo fue una de las experiencias
+      más bonitas. Los dos estuvimos al frente de comités, compartimos
+      responsabilidades y aprendimos a trabajar juntos.
+    </p>
+    <p>
+      De todos esos modelos, el último de La Salle tiene un lugar
+      especial. Recibimos el reconocimiento a Mejor Equipo de
+      Presidencia. Más allá del premio, me quedo con una imagen
+      que no se me olvida: tu mirada.
+    </p>
+  </details>
+
+  <details>
+    <summary>06 · Nuestro prom — noviembre de 2026</summary>
+    <p>
+      Llegó una noche que habíamos esperado durante mucho tiempo.
+      Combinamos nuestros outfits, nos tomamos muchísimas fotos
+      y compartimos una celebración llena de emoción.
+    </p>
+    <p>
+      Bailamos toda la noche, nos miramos como tantas veces y sumamos
+      recuerdos que ahora forman parte de nuestra historia.
+    </p>
+  </details>
+</section>
+
+<section class="page" id="letters">
+  <h2>Palabras que se quedan</h2>
+  <p class="intro">Porque hay cosas que merecen leerse más de una vez.</p>
+
+  <div class="memory">
+    <div class="eyebrow">De Nicolás</div>
+    <p>
+      Aquí irá la historia original que escribiste sobre aquellos
+      primeros tres días, conservando tu voz y tus palabras.
+    </p>
+  </div>
+
+  <div class="memory">
+    <div class="eyebrow">De Mariana</div>
+    <p>
+      Gracias por estos cuatro años, por elegirme, por acompañarme
+      y por construir conmigo una historia que sigue creciendo.
+    </p>
+  </div>
+
+  <div class="quote">“Somos un equipo siempre.”</div>
+</section>
+
+<section class="page" id="gallery">
+  <h2>Nuestros recuerdos</h2>
+  <p class="intro">
+    Un lugar para esas fotos que cuentan lo que a veces las palabras
+    no alcanzan.
+  </p>
+
+  <div class="gallery" id="photo-grid">
+    <div class="photo">♡<br>Una foto de los dos</div>
+    <div class="photo">♡<br>Nuestro primer recuerdo</div>
+    <div class="photo">♡<br>Prom 2026</div>
+  </div>
+
+  <label class="upload">
+    Añadir fotos
+    <input id="photo-input" type="file" accept="image/*" multiple>
+  </label>
+
+  <p style="font-size:11px">
+    Las fotos añadidas son una vista previa y no se guardan
+    en un enlace permanente.
+  </p>
+</section>
+
+<section class="page" id="little">
+  <h2>Las pequeñas cosas</h2>
+  <p class="intro">
+    A veces el amor también vive en los detalles más cotidianos.
+  </p>
+
+  <div class="memory">
+    <b>Tu pregunta antes de dormir</b>
+    <p>“¿Te sientes bien física y emocionalmente?” Me encanta que
+    te preocupes por cómo estoy, incluso en los días normales.</p>
+  </div>
+
+  <div class="memory">
+    <b>Los besos sorpresa</b>
+    <p>Esos besitos que llegan sin avisar y que extraño especialmente
+    cuando no podemos estar cerca.</p>
+  </div>
+
+  <div class="memory">
+    <b>Los bailes espontáneos</b>
+    <p>Esos pequeños bailes tuyos que aparecen de la nada y terminan
+    alegrándome el día.</p>
+  </div>
+
+  <div class="memory">
+    <b>Estar en el mismo equipo</b>
+    <p>Incluso cuando la distancia pesa, seguimos encontrando formas
+    de acompañarnos y recordarnos que somos un equipo.</p>
+  </div>
+</section>
+
+<section class="page" id="future">
+  <h2>Lo que viene</h2>
+  <p class="intro">
+    Cuatro años son un capítulo precioso, pero no son el final del libro.
+  </p>
+
+  <p>
+    Quiero seguir compartiendo contigo los días importantes y también
+    los más sencillos. Seguir celebrando tus logros, acompañarte en
+    tus retos, descubrir lugares, reírnos de cualquier tontería y
+    aprender a querernos cada vez mejor.
+  </p>
+
+  <p>
+    No sé exactamente cómo serán todos los capítulos que vienen,
+    pero sí sé que quiero que sigamos construyéndolos con paciencia,
+    respeto, cariño y esa complicidad que es tan nuestra.
+  </p>
+
+  <div class="quote">
+    Por todo lo que hemos sido, por todo lo que somos y por todo
+    lo bonito que todavía nos espera. ♡
+  </div>
+
+  <label class="eyebrow" for="future-note">Una nota para nuestro futuro</label>
+  <textarea id="future-note" placeholder="Escribe aquí un deseo para los próximos años..."></textarea>
+</section>
+
+<footer>
+  Con amor, para Nicolás. ♡
+  <br><br>
+  <span style="font:10px Arial;letter-spacing:2px">
+    26 · 11 · 2026
+  </span>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll("nav button");
+const pages = document.querySelectorAll(".page");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(item => item.classList.remove("active"));
+    pages.forEach(page => page.classList.remove("active"));
+
+    button.classList.add("active");
+    document.getElementById(button.dataset.page).classList.add("active");
+  });
+});
+
+// Añadir fotografías
+document.getElementById("photo-input").addEventListener("change", event => {
+  const grid = document.getElementById("photo-grid");
+
+  [...event.target.files].forEach(file => {
+    const reader = new FileReader();
+
+    reader.onload = e => {
+      const box = document.createElement("div");
+      box.className = "photo";
+
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      img.alt = "Fotografía de nuestros recuerdos";
+
+      box.appendChild(img);
+      grid.appendChild(box);
+    };
+
+    reader.readAsDataURL(file);
+  });
+});
+</script>
+
+</body>
+</html>
